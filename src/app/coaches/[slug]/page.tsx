@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { COACHES } from "@/data/heavyset";
 import { CoachesGrid } from "@/components/sections/CoachesGrid";
 import { PillButton } from "@/components/PillButton";
+import { BlurBlock, BlurText } from "@/components/BlurText";
 
 export function generateStaticParams() {
   return COACHES.map((coach) => ({ slug: coach.slug }));
@@ -34,17 +35,18 @@ export default async function CoachDetailPage({
   if (!coach) notFound();
 
   const otherCoaches = COACHES.filter((c) => c.slug !== coach.slug).slice(0, 3);
+  const nameParts = coach.name.split(" ");
 
   return (
     <div className="pt-[120px] pb-[96px] min-[1200px]:pb-[128px]">
       <div className="container-hs flex flex-col gap-20">
         {/* Top Back Link */}
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-8">
           <Link
             href="/coaches"
-            className="self-start font-mono-label text-[rgba(245,245,240,0.62)] hover:text-[#c6ff00] transition-colors"
+            className="self-start text-[14px] font-medium text-[rgba(245,245,240,0.62)] hover:text-[#c6ff00] transition-colors"
           >
-            ← ALL COACHES
+            ← All coaches
           </Link>
 
           {/* 2-Column Coach Profile */}
@@ -68,36 +70,54 @@ export default async function CoachDetailPage({
                 {coach.specialty}
               </span>
 
-              <h1 className="font-display text-[clamp(40px,6vw,84px)] leading-[0.94] font-extrabold uppercase tracking-[-0.04em] text-[#f5f5f0]">
-                {coach.name}
+              <h1 className="font-display text-[clamp(44px,6.2vw,88px)] leading-[0.92] font-extrabold uppercase tracking-[-0.04em] text-[#f5f5f0]">
+                {nameParts.map((part, idx) => (
+                  <span key={`${part}-${idx}`} className="block">
+                    <BlurText
+                      text={part}
+                      immediate
+                      startDelay={80 + idx * 120}
+                    />
+                  </span>
+                ))}
               </h1>
 
-              <p className="font-mono text-[15px] text-[rgba(245,245,240,0.68)]">
+              <p className="text-[15px] text-[rgba(245,245,240,0.68)]">
                 {coach.role} ·{" "}
-                <span className="text-[#c6ff00] font-bold">{coach.years}</span>{" "}
+                <span className="font-mono text-[#c6ff00] font-bold">
+                  {coach.years}
+                </span>{" "}
                 years coaching
               </p>
 
-              {/* Philosophy Card */}
-              <div className="w-full rounded-[24px] bg-[#151515] border border-[rgba(245,245,240,0.1)] p-7 my-2 flex flex-col gap-3">
-                <span className="font-mono-label text-[#c6ff00]">
-                  COACHING PHILOSOPHY
-                </span>
-                <span className="text-[13px] text-[rgba(245,245,240,0.5)]">
-                  In their words
-                </span>
-                <blockquote className="font-display text-[clamp(22px,2.5vw,32px)] leading-[1.15] font-extrabold tracking-[-0.03em] text-[#f5f5f0]">
-                  &ldquo;{coach.quote}&rdquo;
-                </blockquote>
-              </div>
+              {/* Philosophy Card — Exact Reference Layout */}
+              <BlurBlock immediate delay={260} className="w-full">
+                <div className="w-full rounded-[20px] bg-[#151515] border border-[rgba(245,245,240,0.08)] p-6 min-[810px]:p-7 flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono-label text-[#c6ff00]">
+                      COACHING PHILOSOPHY
+                    </span>
+                    <span className="text-[13px] text-[rgba(245,245,240,0.5)]">
+                      In their words
+                    </span>
+                  </div>
+                  <blockquote className="text-[clamp(22px,2.3vw,28px)] leading-[1.25] font-semibold tracking-[-0.02em] text-[#f5f5f0]">
+                    {coach.quote}
+                  </blockquote>
+                </div>
+              </BlurBlock>
 
-              <div className="flex flex-col gap-4 text-[17px] leading-[1.6] text-[rgba(245,245,240,0.72)] max-w-[600px]">
+              <BlurBlock
+                immediate
+                delay={340}
+                className="flex flex-col gap-4 text-[16px] leading-[1.65] text-[rgba(245,245,240,0.68)] max-w-[600px]"
+              >
                 {coach.bio.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
-              </div>
+              </BlurBlock>
 
-              <div className="pt-3">
+              <div className="pt-2">
                 <PillButton href="/contact" variant="volt">
                   Train with this coach
                 </PillButton>
@@ -106,18 +126,23 @@ export default async function CoachDetailPage({
           </div>
         </div>
 
-        {/* More Coaches */}
-        <section className="border-t border-[rgba(245,245,240,0.12)] pt-16 flex flex-col gap-10">
+        {/* More Coaches — Exact Reference Split Header & Volt CTA */}
+        <section className="pt-8 flex flex-col gap-10">
           <div className="flex flex-col min-[810px]:flex-row min-[810px]:items-end justify-between gap-6">
             <div>
               <span className="font-mono-label text-[#c6ff00] block mb-3">
                 KEEP EXPLORING
               </span>
-              <h2 className="font-display text-[clamp(32px,4.5vw,56px)] leading-[0.95] font-extrabold uppercase tracking-[-0.04em] text-[#f5f5f0]">
-                MORE COACHES
+              <h2 className="font-display text-[clamp(36px,5.2vw,68px)] leading-[0.94] font-extrabold uppercase tracking-[-0.04em]">
+                <span className="block text-[#f5f5f0]">
+                  <BlurText text="MORE" />
+                </span>
+                <span className="block text-[#c6ff00]">
+                  <BlurText text="COACHES" startDelay={140} />
+                </span>
               </h2>
             </div>
-            <PillButton href="/coaches" variant="outline-dark">
+            <PillButton href="/coaches" variant="volt">
               All coaches
             </PillButton>
           </div>

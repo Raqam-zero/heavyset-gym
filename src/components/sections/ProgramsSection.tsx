@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { PROGRAMS, type ProgramItem } from "@/data/heavyset";
 import { PillButton, type PillVariant } from "@/components/PillButton";
-import { Reveal } from "@/components/Reveal";
+import { BlurBlock, BlurText } from "@/components/BlurText";
 
 const cardStyles: Record<
   ProgramItem["theme"],
@@ -53,29 +53,34 @@ export function ProgramsSection() {
     <section className="py-[96px] min-[1200px]:py-[128px]">
       <div className="container-hs">
         {/* Section Header */}
-        <Reveal>
-          <div className="flex flex-col min-[810px]:flex-row min-[810px]:items-end justify-between gap-8 mb-14 min-[1200px]:mb-16">
-            <div>
-              <span className="font-mono-label text-[#c6ff00] block mb-4">
-                [ 01 ] PROGRAMS
+        <div className="flex flex-col min-[810px]:flex-row min-[810px]:items-end justify-between gap-8 mb-14 min-[1200px]:mb-16">
+          <div>
+            <span className="font-mono-label text-[#c6ff00] block mb-4">
+              [ 01 ] PROGRAMS
+            </span>
+            <h2 className="font-display text-[clamp(38px,6.6vw,96px)] leading-[0.95] font-extrabold uppercase tracking-[-0.04em]">
+              <span className="block text-[#f5f5f0]">
+                <BlurText text="PICK YOUR" />
               </span>
-              <h2 className="font-display text-[clamp(38px,6.6vw,96px)] leading-[0.95] font-extrabold uppercase tracking-[-0.04em]">
-                <span className="block text-[#f5f5f0]">PICK YOUR</span>
-                <span className="block text-[#c6ff00]">POISON</span>
-              </h2>
-            </div>
-
-            <div className="flex flex-col items-start gap-6 max-w-[380px]">
-              <p className="text-[clamp(16px,1.3vw,19px)] leading-[1.55] tracking-[-0.01em] text-[rgba(245,245,240,0.62)]">
-                Four ways to train, all coached, all scalable. Mix and match
-                with any Pro or Elite membership.
-              </p>
-              <PillButton href="/classes" variant="outline-dark">
-                All classes
-              </PillButton>
-            </div>
+              <span className="block text-[#c6ff00]">
+                <BlurText text="POISON" startDelay={180} />
+              </span>
+            </h2>
           </div>
-        </Reveal>
+
+          <BlurBlock
+            delay={180}
+            className="flex flex-col items-start gap-6 max-w-[380px]"
+          >
+            <p className="text-[clamp(16px,1.3vw,19px)] leading-[1.55] tracking-[-0.01em] text-[rgba(245,245,240,0.62)]">
+              Four ways to train, all coached, all scalable. Mix and match with
+              any Pro or Elite membership.
+            </p>
+            <PillButton href="/classes" variant="outline-dark">
+              All classes
+            </PillButton>
+          </BlurBlock>
+        </div>
 
         {/* Sticky Stacking Card Deck */}
         <div className="relative flex flex-col gap-6">

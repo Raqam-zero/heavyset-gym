@@ -3,6 +3,7 @@
 import { useState } from "react";
 import * as Slider from "@radix-ui/react-slider";
 import { Reveal } from "@/components/Reveal";
+import { BlurText } from "@/components/BlurText";
 
 function getBmiCategory(bmi: number): {
   label: string;
@@ -64,8 +65,12 @@ export function BmiCalculatorSection() {
                   [ 03 ] KNOW YOUR NUMBERS
                 </span>
                 <h2 className="font-display text-[clamp(34px,4.4vw,64px)] leading-[0.95] font-extrabold uppercase tracking-[-0.04em]">
-                  <span className="block text-[#f5f5f0]">START WHERE</span>
-                  <span className="block text-[#c6ff00]">YOU ARE</span>
+                  <span className="block text-[#f5f5f0]">
+                    <BlurText text="START WHERE" />
+                  </span>
+                  <span className="block text-[#c6ff00]">
+                    <BlurText text="YOU ARE" startDelay={160} />
+                  </span>
                 </h2>
                 <p className="max-w-[480px] text-[clamp(15px,1.25vw,18px)] leading-[1.55] text-[rgba(245,245,240,0.62)]">
                   Drag the sliders to get your BMI in seconds. It is only a

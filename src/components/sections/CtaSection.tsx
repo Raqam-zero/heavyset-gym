@@ -1,5 +1,6 @@
 import { PillButton } from "@/components/PillButton";
 import { Reveal } from "@/components/Reveal";
+import { BlurText } from "@/components/BlurText";
 
 export function CtaSection() {
   return (
@@ -11,9 +12,12 @@ export function CtaSection() {
               FIRST CLASS IS ON US
             </span>
             <h2 className="font-display text-[clamp(36px,6.4vw,92px)] leading-[0.94] font-extrabold uppercase tracking-[-0.04em] text-[#0a0a0a] max-w-[920px]">
-              NO EXCUSES.
-              <br />
-              JUST REPS.
+              <span className="block">
+                <BlurText text="NO EXCUSES." />
+              </span>
+              <span className="block">
+                <BlurText text="JUST REPS." startDelay={180} />
+              </span>
             </h2>
             <p className="max-w-[540px] text-[clamp(16px,1.35vw,19px)] leading-[1.55] tracking-[-0.01em] text-[rgba(10,10,10,0.72)]">
               Book a free trial class at any of our three locations. No

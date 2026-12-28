@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LOCATIONS } from "@/data/heavyset";
 import { ContactFormClient } from "@/components/sections/ContactFormClient";
+import { BlurBlock, BlurText } from "@/components/BlurText";
 
 export const metadata: Metadata = {
   title: "Free trial — Heavyset",
@@ -18,14 +19,22 @@ export default function ContactPage() {
             [ FIRST CLASS IS ON US ]
           </span>
           <h1 className="font-display text-[clamp(44px,8.2vw,116px)] leading-[0.9] font-extrabold uppercase tracking-[-0.04em]">
-            <span className="block text-[#f5f5f0]">BOOK A</span>
-            <span className="block text-[#c6ff00]">FREE</span>
-            <span className="block text-[#c6ff00]">TRIAL</span>
+            <span className="block text-[#f5f5f0]">
+              <BlurText text="BOOK A" immediate startDelay={80} />
+            </span>
+            <span className="block text-[#c6ff00]">
+              <BlurText text="FREE" immediate startDelay={190} />
+            </span>
+            <span className="block text-[#c6ff00]">
+              <BlurText text="TRIAL" immediate startDelay={280} />
+            </span>
           </h1>
-          <p className="max-w-[520px] text-[clamp(16px,1.3vw,19px)] leading-[1.55] text-[rgba(245,245,240,0.62)]">
-            Tell us a little about you and pick a location. A coach will text
-            you within the hour to lock in your first session.
-          </p>
+          <BlurBlock immediate delay={340}>
+            <p className="max-w-[520px] text-[clamp(16px,1.3vw,19px)] leading-[1.55] text-[rgba(245,245,240,0.62)]">
+              Tell us a little about you and pick a location. A coach will text
+              you within the hour to lock in your first session.
+            </p>
+          </BlurBlock>
         </header>
 
         {/* Form + Locations Grid */}
@@ -40,13 +49,18 @@ export default function ContactPage() {
                 FIND US
               </span>
               <h2 className="font-display text-[clamp(32px,4vw,52px)] leading-[0.94] font-extrabold uppercase tracking-[-0.04em] text-[#0a0a0a]">
-                THREE
-                <br />
-                GYMS.
-                <br />
-                ONE
-                <br />
-                CREW.
+                <span className="block">
+                  <BlurText text="THREE" />
+                </span>
+                <span className="block">
+                  <BlurText text="GYMS." startDelay={120} />
+                </span>
+                <span className="block">
+                  <BlurText text="ONE" startDelay={200} />
+                </span>
+                <span className="block">
+                  <BlurText text="CREW." startDelay={280} />
+                </span>
               </h2>
             </div>
 

@@ -27,14 +27,6 @@ import {
 import { CheckIcon, MenuIcon, PlusIcon } from "@/components/icons";
 import { PillButton } from "@/components/PillButton";
 
-const categoryStyles: Record<ScheduleClass["category"], string> = {
-  STRENGTH: "bg-[#c6ff00] text-[#0a0a0a]",
-  BOXING: "bg-[#ff4f1a] text-[#0a0a0a]",
-  HIIT: "bg-[#f5f5f0] text-[#0a0a0a]",
-  RECOVERY: "bg-[rgba(245,245,240,0.12)] text-[#f5f5f0]",
-  ATHLETIC: "bg-[#c6ff00] text-[#0a0a0a]",
-};
-
 function SortableLineupItem({
   item,
   index,
@@ -136,23 +128,23 @@ export function ClassesScheduleClient() {
   };
 
   return (
-    <div className="flex flex-col gap-12">
-      {/* Schedule Tabs (Radix UI Tabs) */}
+    <div className="flex flex-col gap-16">
+      {/* Schedule Tabs (Radix UI Tabs) — Exact Reference Horizontal Pill Tabs */}
       <Tabs.Root defaultValue="power" className="w-full">
         <Tabs.List
           aria-label="Weekly schedule day groups"
-          className="grid grid-cols-1 min-[810px]:grid-cols-3 gap-3 mb-8"
+          className="flex flex-wrap items-center gap-3 mb-10"
         >
           {SCHEDULE_TABS.map((tab) => (
             <Tabs.Trigger
               key={tab.id}
               value={tab.id}
-              className="group rounded-[20px] border border-[rgba(245,245,240,0.12)] bg-[#151515] px-6 py-5 text-left transition-all cursor-pointer data-[state=active]:border-[#c6ff00] data-[state=active]:bg-[#c6ff00]"
+              className="group inline-flex items-center gap-3 rounded-full border border-[rgba(245,245,240,0.12)] bg-[#151515] px-5 py-3 transition-all cursor-pointer hover:border-[rgba(245,245,240,0.28)] data-[state=active]:border-[#c6ff00] data-[state=active]:bg-[#c6ff00]"
             >
-              <span className="font-mono-label block text-[rgba(245,245,240,0.55)] group-data-[state=active]:text-[rgba(10,10,10,0.7)]">
+              <span className="font-display text-[14px] leading-none font-extrabold uppercase tracking-[-0.02em] text-[#f5f5f0] group-data-[state=active]:text-[#0a0a0a]">
                 {tab.days}
               </span>
-              <span className="font-display mt-1 block text-[22px] min-[1200px]:text-[26px] leading-[1.05] font-extrabold uppercase tracking-[-0.03em] text-[#f5f5f0] group-data-[state=active]:text-[#0a0a0a]">
+              <span className="font-mono text-[11px] leading-none font-medium uppercase tracking-[0.06em] text-[rgba(245,245,240,0.5)] group-data-[state=active]:text-[rgba(10,10,10,0.72)]">
                 {tab.label}
               </span>
             </Tabs.Trigger>
@@ -165,67 +157,61 @@ export function ClassesScheduleClient() {
             <Tabs.Content
               key={tab.id}
               value={tab.id}
-              className="rounded-[24px] min-[810px]:rounded-[32px] border border-[rgba(245,245,240,0.1)] bg-[#151515] overflow-hidden focus:outline-none"
+              className="border-y border-[rgba(245,245,240,0.12)] divide-y divide-[rgba(245,245,240,0.12)] focus:outline-none"
             >
-              <div className="divide-y divide-[rgba(245,245,240,0.1)]">
-                {rows.map((cls) => {
-                  const isAdded = lineup.some((i) => i.id === cls.id);
-                  return (
-                    <div
-                      key={cls.id}
-                      className="grid grid-cols-1 min-[810px]:grid-cols-12 items-center gap-3 min-[810px]:gap-4 px-6 py-5 hover:bg-[rgba(245,245,240,0.03)] transition-colors"
-                    >
-                      <span className="min-[810px]:col-span-2 font-mono text-[16px] font-medium text-[#c6ff00] tabular-nums">
+              {rows.map((cls) => {
+                const isAdded = lineup.some((i) => i.id === cls.id);
+                return (
+                  <div
+                    key={cls.id}
+                    className="flex items-start justify-between gap-4 py-6 hover:bg-[rgba(245,245,240,0.02)] transition-colors"
+                  >
+                    <div className="flex flex-col min-[640px]:flex-row min-[640px]:items-start gap-3 min-[640px]:gap-10">
+                      <span className="w-[72px] shrink-0 pt-1 font-mono text-[15px] font-medium text-[#c6ff00] tabular-nums">
                         {cls.time}
                       </span>
 
-                      <div className="min-[810px]:col-span-4">
-                        <p className="text-[18px] font-semibold text-[#f5f5f0]">
+                      <div className="flex flex-col gap-2">
+                        <h3 className="text-[20px] min-[810px]:text-[22px] leading-[1.2] font-semibold tracking-[-0.015em] text-[#f5f5f0]">
                           {cls.name}
+                        </h3>
+                        <p className="text-[14px] leading-[1.4] text-[rgba(245,245,240,0.55)]">
+                          {cls.coach}
                         </p>
-                      </div>
-
-                      <span className="min-[810px]:col-span-2 text-[15px] text-[rgba(245,245,240,0.62)]">
-                        {cls.coach}
-                      </span>
-
-                      <div className="min-[810px]:col-span-2 flex items-center gap-2">
-                        <span
-                          className={`rounded-full px-3 py-1 font-mono-label font-bold ${categoryStyles[cls.category]}`}
-                        >
-                          {cls.category}
-                        </span>
-                      </div>
-
-                      <div className="min-[810px]:col-span-2 flex items-center justify-between min-[810px]:justify-end gap-4">
-                        <span className="font-mono-label text-[rgba(245,245,240,0.5)]">
-                          {cls.room}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => toggleClass(cls)}
-                          aria-label={
-                            isAdded
-                              ? `Remove ${cls.name} from trial lineup`
-                              : `Add ${cls.name} to trial lineup`
-                          }
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer ${
-                            isAdded
-                              ? "border-[#c6ff00] bg-[#c6ff00] text-[#0a0a0a]"
-                              : "border-[rgba(245,245,240,0.2)] text-[#f5f5f0] hover:border-[#c6ff00] hover:text-[#c6ff00]"
-                          }`}
-                        >
-                          {isAdded ? (
-                            <CheckIcon size={15} strokeWidth={2} />
-                          ) : (
-                            <PlusIcon size={15} strokeWidth={1.8} />
-                          )}
-                        </button>
+                        <div className="mt-1 flex flex-wrap items-center gap-3">
+                          <span className="inline-flex items-center rounded-full border border-[#c6ff00] px-3 py-0.5 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[#c6ff00]">
+                            {cls.category}
+                          </span>
+                          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[rgba(245,245,240,0.5)]">
+                            {cls.room}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleClass(cls)}
+                      aria-label={
+                        isAdded
+                          ? `Remove ${cls.name} from trial lineup`
+                          : `Add ${cls.name} to trial lineup`
+                      }
+                      className={`mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all cursor-pointer ${
+                        isAdded
+                          ? "border-[#c6ff00] bg-[#c6ff00] text-[#0a0a0a]"
+                          : "border-[rgba(245,245,240,0.18)] text-[#f5f5f0] hover:border-[#c6ff00] hover:text-[#c6ff00]"
+                      }`}
+                    >
+                      {isAdded ? (
+                        <CheckIcon size={15} strokeWidth={2} />
+                      ) : (
+                        <PlusIcon size={15} strokeWidth={1.8} />
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
             </Tabs.Content>
           );
         })}
@@ -239,7 +225,7 @@ export function ClassesScheduleClient() {
               [ BUILD YOUR WEEK ]
             </span>
             <h2 className="font-display text-[clamp(24px,3vw,36px)] leading-[1.0] font-extrabold uppercase tracking-[-0.03em] text-[#f5f5f0]">
-              YOUR TRIAL LINEUP
+              YOUR <span className="text-[#c6ff00]">TRIAL LINEUP</span>
             </h2>
             <p className="mt-2 text-[15px] text-[rgba(245,245,240,0.62)]">
               Add classes from the schedule above and drag rows to prioritize

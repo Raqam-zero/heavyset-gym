@@ -73,10 +73,10 @@ export function MembershipCards({
                   href="/contact"
                   variant={
                     isFeatured
-                      ? "dark"
+                      ? "orange"
                       : plan.id === "elite"
                         ? "orange"
-                        : "volt"
+                        : "outline-dark"
                   }
                   fullWidth
                 >
