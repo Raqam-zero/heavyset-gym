@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 const unbounded = localFont({
@@ -82,6 +83,7 @@ export default function RootLayout({
       className={`${unbounded.variable} ${geist.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#0a0a0a] text-[#f5f5f0] antialiased selection:bg-[#c6ff00] selection:text-[#0a0a0a]">
+        <SmoothScroll />
         <Header />
         <main>{children}</main>
         <Footer />

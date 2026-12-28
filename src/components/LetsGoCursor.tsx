@@ -90,7 +90,10 @@ export function LetsGoCursorZone({ children }: LetsGoCursorZoneProps) {
   const visible = active && !overInteractive;
 
   return (
-    <div ref={zoneRef} className="relative">
+    <div
+      ref={zoneRef}
+      className={`relative ${visible ? "[&_*]:!cursor-none !cursor-none" : ""}`}
+    >
       {children}
 
       {/* Floating 96x96 Acid-Lime Cursor Circle */}
